@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SYGNELS'26 — ECE Department Inter-College Technical Symposium</title>
+<meta name="description" content="SYGNELS'26 — the ECE Department inter-college technical symposium at ACGCET.">
+<meta name="theme-color" content="#0a0e15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e15'/%3E%3Cpath d='M2 17h6l3-9 5 18 4-14 3 5h7' fill='none' stroke='%23ffb02e' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="secret-pathways-assets/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- PAGE LOADER -->
+<!-- PANCAKE LOADING ANIMATION -->
+<div id="page-loader" class="page-loader">
+
+  <h1>Cooking in progress..</h1>
+
+  <div id="cooking">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <div id="area">
+      <div id="sides">
+        <div id="handle"></div>
+        <div id="pan"></div>
+      </div>
+
+      <div id="pancake">
+        <div id="pastry"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loader-brand">SYGNELS'26</div>
+
+</div>
+  <!-- BACKGROUND VIDEO -->
+<div class="site-bg">
+  <video
+    class="bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="assets/bg-poster.jpg"
+    aria-hidden="true">
+
+    <source
+      src="assets/bg-mobile.mp4"
+      type="video/mp4"
+      media="(max-width: 768px)">
+
+    <source
+      src="assets/bg-desktop.mp4"
+      type="video/mp4"
+      media="(min-width: 769px)">
+
+  </video>
+
+  <div class="bg-overlay"></div>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="SYGNELS home">
+    <svg viewBox="0 0 40 24" width="34" height="20" aria-hidden="true"><path d="M1 13h7l3-9 5 17 4-13 3 5h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span class="brand-tx"><b>SYGNELS</b><i>'26 · ECE</i></span>
+  </a>
+  <nav class="nav-links" id="navlinks" aria-label="Primary">
+    <a href="#home" class="nav-link"><em></em>Home</a>
+    <a href="#about" class="nav-link"><em></em>About</a>
+    <a href="events.html" class="nav-link"><em></em>Events</a>
+    <a href="#contact" class="nav-link"><em></em>Contact</a>
+    <a href="#contact" class="btn btn--sm nav-reg" data-register>Register</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><i></i><i></i><i></i></button>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow boot" style="--d:.05s"><span class="led"></span>ECE DEPARTMENT <span class="sep">—</span> INTER-COLLEGE TECHNICAL SYMPOSIUM</p>
+      <h1 class="title" aria-label="SYGNELS 26">
+        <span class="title-word boot" style="--d:.15s">SYGNELS</span><span class="title-year boot" style="--d:.3s">'26</span>
+      </h1>
+      <p class="tagline boot" style="--d:.4s">Where signals meet ideas.</p>
+      <dl class="hero-meta boot" style="--d:.5s">
+        <div><dt>DATE</dt><dd id="hero-date">TO BE ANNOUNCED</dd></div>
+        <div><dt>VENUE</dt><dd id="hero-venue">ACGCET</dd></div>
+      </dl>
+      <div class="hero-cta boot" style="--d:.6s">
+        <a class="btn btn--primary" href="#contact" data-register>Register Now<span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="events.html">Explore Events</a>
+      </div>
+    </div>
+
+    <div class="hero-stage" id="stage" aria-label="Illustration of a vintage oscilloscope on a circuit board">
+      <div class="stage-3d" id="stage3d"></div>
+      <!-- 2D fallback (no WebGL / low-end devices) -->
+      <div class="scope2d" id="scope2d" hidden>
+        <div class="scope2d-body">
+          <div class="scope2d-bezel"><canvas id="scope2d-cv" width="640" height="512"></canvas></div>
+          <div class="scope2d-ctl"><i></i><i></i><i></i><i></i><span class="led"></span></div>
+        </div>
+        <svg class="scope2d-trace" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h120l20-24h60l20 24h110l20-24h60l20 24h170" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <div class="stage-label" aria-hidden="true"><span class="led led--g"></span><span id="stage-status">SIGNAL LOCKED</span></div>
+      <div class="crt-message" id="crt-message" aria-live="polite">
+  <span id="crt-message-text">TOUCH THE CRT TO TUNE SIGNAL</span>
+
+  <a href="#contact" class="btn btn--primary" data-register>
+    REGISTER NOW →
+  </a>
+</div>
+      <div class="stage-load" id="stage-load" aria-live="polite">WARMING UP TUBES&hellip;</div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#countdown" aria-label="Scroll down"><span>SCROLL</span><i></i></a>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="countdown" id="countdown" aria-labelledby="cd-h">
+  <div class="wrap">
+    <div class="sec-tag" data-rv><span id="cd-h">T-MINUS</span></div>
+    <div class="cd-panel" data-rv>
+      <div class="cd-grid" id="cd-grid" role="timer" aria-live="off">
+        <div class="cd-cell"><b id="cd-d">--</b><span>DAYS</span></div>
+        <div class="cd-cell"><b id="cd-h2">--</b><span>HOURS</span></div>
+        <div class="cd-cell"><b id="cd-m">--</b><span>MINUTES</span></div>
+        <div class="cd-cell"><b id="cd-s">--</b><span>SECONDS</span></div>
+      </div>
+      <p class="cd-note" id="cd-note">Event date to be announced. Set <code>eventDate</code> in <code>js/main.js</code> to start the countdown.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNAL RESCUE GAME ================= -->
+<section class="mission" id="mission">
+
+  <div class="wrap">
+
+    <div class="sec-tag" data-rv>
+      
+      <span>INCOMING TRANSMISSION</span>
+    </div>
+
+    <div class="mission-panel" data-rv>
+
+      <div class="mission-top">
+        <span>TRANSMISSION // 001</span>
+        <span class="mission-status">
+          <i class="led led--g"></i>
+          SIGNAL DISTRESS
+        </span>
+      </div>
+
+      <div class="mission-content">
+
+        <div class="mission-character">
+          <!-- Replace this with your actual pixel character image -->
+          <div class="pixel-bot">🤖</div>
+          <span>UNIT_01</span>
+        </div>
+
+        <div class="mission-message">
+          <span class="mission-alert">!!! HELP NEEDED !!!</span>
+
+          <h2>WE ARE UNDER ATTACK!</h2>
+
+          <p>
+            Corrupted data, bugs and unknown bots
+            are invading our signal network.
+            We need your help to restore the frequency.
+          </p>
+
+          <strong>SAVE THE SIGNAL. RESTORE THE DATA.</strong>
+        </div>
+
+      </div>
+
+      <div class="mission-bottom">
+
+        <span class="mission-coordinates">
+          LOCATION: SIGNAL NETWORK
+        </span>
+
+        <button
+          type="button"
+          class="mission-play"
+          id="mission-play">
+          ▶ PLAY
+        </button>
+
+        <span
+          class="mission-result"
+          id="mission-result"
+          role="status"
+          aria-live="polite">
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ================= ABOUT PHOTO ARCHIVE ================= -->
+<section class="about" id="about" aria-labelledby="about-h">
+
+  <div class="wrap">
+
+    <div class="sec-tag" data-rv>
+      
+      <span>THE ARCHIVE</span>
+    </div>
+
+    <div class="archive-heading" data-rv>
+      <h2 id="about-h" class="h2">
+        ABOUT<em> US</em>
+      </h2>
+
+      <p>
+        We are passionate ECE students creating opportunities to learn, innovate, and connect.
+      </p>
+    </div>
+
+    <div class="archive-controls">
+
+      <span class="archive-label">SYGNELS PHOTO ARCHIVE</span>
+
+      <div class="archive-arrows">
+        <button type="button" id="archive-prev"
+          aria-label="Previous photograph">←</button>
+
+        <span id="archive-count">01 / 03</span>
+
+        <button type="button" id="archive-next"
+          aria-label="Next photograph">→</button>
+      </div>
+
+    </div>
+
+    <div class="archive-track" id="archive-track">
+
+      <!-- SLIDE 01 -->
+      <article class="archive-slide" data-rv>
+
+        <div class="photo-frame">
+          <span class="photo-number">FRAME 001</span>
+
+          <img
+            src="assets/about/about-01.jpg"
+            alt="ACCET campus and ECE department"
+            loading="lazy">
+
+          <div class="photo-caption">
+            <span>THE BEGINNING</span>
+            <span>01 // ORIGIN</span>
+          </div>
+        </div>
+
+        <div class="archive-description">
+          <h3>College of Alagappa Chettiar</h3>
+          <p>
+            Alagappa Chettiar Government College of Engineering and Technology (ACGCET), Karaikudi, established in 1952, stands as a premier institution dedicated to excellence in technical education, innovation, and research. With a strong legacy of producing skilled engineers and leaders, the college fosters an environment that blends academic rigor with practical learning. Known for its vibrant campus, state-of-the-art facilities, and committed faculty, ACGCET continues to empower students with knowledge, values, and creativity
+          </p>
+        </div>
+
+      </article>
+
+      <!-- SLIDE 02 -->
+      <article class="archive-slide" data-rv>
+
+        <div class="photo-frame">
+          <span class="photo-number">FRAME 002</span>
+
+          <img
+            src="assets/about/about-02.jpg"
+            alt="Electronics engineering students"
+            loading="lazy">
+
+          <div class="photo-caption">
+            <span>THE EXPERIENCE</span>
+            <span>02 // CONNECT</span>
+          </div>
+        </div>
+
+        <div class="archive-description">
+          <h3>About the Department</h3>
+          <p>
+            The Department of Electronics and Communication Engineering, established in 1968, offers B.E. (ECE) and M.E. (Microwave & Optical Communication) programs. Equipped with state-of-the-art laboratories and guided by experienced faculty, the department provides strong practical and academic training, fostering excellence in areas such as Telecommunication, Signal Processing, RF Circuits, VLSI Design, and Optical Communication. Recognized as a Collaborative Research Centre by Anna University, Chennai, the department is active in cutting-edge research and boasts a consistent record of excellent placements in reputed organizations. Committed to innovation, research, and industry readiness, it continues to shape competent engineers for the future.
+          </p>
+        </div>
+
+      </article>
+
+      <!-- SLIDE 03 -->
+      <article class="archive-slide" data-rv>
+
+        <div class="photo-frame">
+          <span class="photo-number">FRAME 003</span>
+
+          <img
+            src="assets/about/about-03.jpg"
+            alt="Engineering symposium experience"
+            loading="lazy">
+
+          <div class="photo-caption">
+            <span>THE FUTURE</span>
+            <span>03 // NEXT</span>
+          </div>
+        </div>
+
+        <div class="archive-description">
+          <h3>About Sygnels</h3>
+          <p>
+            Explore the thrilling events of the ACGCET ECE Inter-College Symposium. From circuit design challenges to innovative project showcases, dive into the world of electronics and communication technologies. Participate in technical paper presentations, and competitions that push the boundaries of modern engineering. Engage with peers, and seize the opportunity to innovate and excel in the evolving field of ECE.
+          </p>
+        </div>
+
+      </article>
+
+    </div>
+
+    <p class="archive-hint">
+      ← SWIPE OR DRAG TO EXPLORE →
+    </p>
+
+  </div>
+
+</section>
+
+
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="sec-tag" data-rv><span>CONTACT</span></div>
+    <div class="contact-grid">
+      <div>
+        <h2 id="contact-h" class="h2" data-rv>Open a line.</h2>
+        <p class="lead lead--narrow" data-rv>Questions about SYGNELS'26 or registration? Reach the organising team.</p>
+        <div class="reg-box" data-rv>
+          <span class="reg-k">REGISTRATION</span>
+          <a class="btn btn--primary" href="#contact" id="reg-main" data-register>Register Now<span aria-hidden="true">&rarr;</span></a>
+          <p class="reg-note" id="reg-note">Registration link to be announced. Set <code>registerUrl</code> in <code>js/main.js</code>.</p>
+        </div>
+      </div>
+      <div>
+        <div class="people" id="people" data-rv></div>
+        <div class="loc" data-rv>
+          <span class="loc-k">LOCATION</span>
+          <p id="loc-text">ACGCET</p>
+          <a class="loc-link" id="loc-link" href="#contact" hidden target="_blank" rel="noopener">Open in maps &rarr;</a>
+        </div>
+        <div class="social" id="social" data-rv aria-label="Social links"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#home"><svg viewBox="0 0 40 24" width="30" height="18" aria-hidden="true"><path d="M1 13h7l3-9 5 17 4-13 3 5h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="brand-tx"><b>SYGNELS</b><i>'26</i></span></a>
+      <p>Department of Electronics and Communication Engineering · ACGCET</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#home">Home</a><a href="#about">About</a><a href="events.html">Events</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="social social--foot" id="social-foot" aria-label="Social links"></div>
+  </div>
+  <div class="wrap foot-base"><span>&copy; 2026 SYGNELS · ECE Department, ACGCET</span><span class="mono">END OF TRANSMISSION</span></div>
+</footer>
+
+<script src="secret-pathways-assets/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
