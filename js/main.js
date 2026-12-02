@@ -1,7 +1,7 @@
 /* SYGNELS'26 — page logic */
 (function () {
   'use strict';
-/* ---------- PAGE LOADER ---------- */
+/* ---------- PAGE LOADER ---------- 
 
 var pageLoader = document.getElementById('page-loader');
 
@@ -19,7 +19,36 @@ if (document.readyState === 'complete') {
   hidePageLoader();
 } else {
   window.addEventListener('load', hidePageLoader, { once: true });
+} */
+/* ---------- PAGE LOADER ---------- */
+
+var pageLoader = document.getElementById('page-loader');
+var startTime = Date.now();
+var minDuration = 3000;
+
+function hidePageLoader() {
+  if (!pageLoader) return;
+
+  var elapsed = Date.now() - startTime;
+  var remaining = Math.max(0, minDuration - elapsed);
+
+  setTimeout(function () {
+    pageLoader.classList.add('hidden');
+
+    setTimeout(function () {
+      pageLoader.remove();
+    }, 800);
+  }, remaining);
 }
+
+if (document.readyState === 'complete') {
+  hidePageLoader();
+} else {
+  window.addEventListener('load', hidePageLoader, { once: true });
+}
+
+/* Safety fallback: never keep loader forever */
+setTimeout(hidePageLoader, 12000);
 
 /* Safety fallback: never keep loader forever */
 
@@ -29,8 +58,8 @@ setTimeout(hidePageLoader, 12000);
      Nothing below is invented: empty values render as clear placeholders.
      ===================================================================== */
   var CONFIG = {
-    eventDate: null,            // e.g. '2026-03-20T09:00:00+05:30'  (ISO 8601). null = "to be announced"
-    eventDateLabel: '',         // optional display text, e.g. '20 MAR 2026'
+    eventDate: '2027-01-15T09:00:00+05:30',            // e.g. '2026-03-20T09:00:00+05:30'  (ISO 8601). null = "to be announced"
+    eventDateLabel: '15 MAR 2027',         // optional display text, e.g. '20 MAR 2026'
     venue: 'ACGCET',            // verified from the project
     venueMapUrl: '',            // optional Google Maps link
     registerUrl: '',            // registration form URL. Empty = Register scrolls to Contact
@@ -134,6 +163,55 @@ $$('.nav-link').forEach(function (a) {
     document.addEventListener('visibilitychange', tick);
   })();
 
+  /* ---------- ANIMATED STAT COUNTERS ---------- */
+
+(function () {
+  var counters = $$('.stat-number');
+
+  if (!counters.length) return;
+
+  function animateCounter(counter) {
+    if (counter.dataset.started) return;
+    counter.dataset.started = 'true';
+
+    var target = Number(counter.dataset.count);
+    var suffix = counter.dataset.suffix || '';
+    var start = performance.now();
+    var duration = 1400;
+
+    function update(now) {
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var value = Math.floor(target * eased);
+
+      counter.textContent = value.toLocaleString() +
+        (progress === 1 ? suffix : '');
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .4 });
+
+    counters.forEach(function (counter) {
+      observer.observe(counter);
+    });
+  } else {
+    counters.forEach(animateCounter);
+  }
+})();
   /* ---------- contacts & social ---------- */
   (function () {
     var host = $('#people'), any = false;
