@@ -20,39 +20,31 @@ if (document.readyState === 'complete') {
 } else {
   window.addEventListener('load', hidePageLoader, { once: true });
 } */
-/* ---------- PAGE LOADER ---------- */
 
-var pageLoader = document.getElementById('page-loader');
-var startTime = Date.now();
-var minDuration = 3000;
+  const preloader = document.getElementById('preloader');
+  let timerDone = false;
+  let pageLoaded = false;
 
-function hidePageLoader() {
-  if (!pageLoader) return;
+  function hidePreloader() {
+    if (timerDone && pageLoaded) {
+      preloader.classList.add('hidden');
+      // Optional: remove from DOM after fade-out completes
+      setTimeout(() => preloader.remove(), 500);
+    }
+  }
 
-  var elapsed = Date.now() - startTime;
-  var remaining = Math.max(0, minDuration - elapsed);
+  // Enforce the 3-second minimum (3000ms)
+  setTimeout(() => {
+    timerDone = true;
+    hidePreloader();
+  }, 3000);
 
-  setTimeout(function () {
-    pageLoader.classList.add('hidden');
+  // Wait for all page assets (images, scripts, styles) to finish loading
+  window.addEventListener('load', () => {
+    pageLoaded = true;
+    hidePreloader();
+  });
 
-    setTimeout(function () {
-      pageLoader.remove();
-    }, 800);
-  }, remaining);
-}
-
-if (document.readyState === 'complete') {
-  hidePageLoader();
-} else {
-  window.addEventListener('load', hidePageLoader, { once: true });
-}
-
-/* Safety fallback: never keep loader forever */
-setTimeout(hidePageLoader, 12000);
-
-/* Safety fallback: never keep loader forever */
-
-setTimeout(hidePageLoader, 12000);
   /* =====================================================================
      EDIT HERE — the only place that holds event-specific details.
      Nothing below is invented: empty values render as clear placeholders.
