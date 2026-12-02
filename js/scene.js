@@ -22,10 +22,10 @@
     for (var i = 1; i < 10; i++) { var x = Math.round(w * i / 10) + .5; ctx.moveTo(x, 0); ctx.lineTo(x, h); }
     for (var j = 1; j < 8; j++) { var y = Math.round(h * j / 8) + .5; ctx.moveTo(0, y); ctx.lineTo(w, y); }
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(95,211,141,.34)';
+    ctx.strokeStyle = 'rgb(95, 211, 141)';
     ctx.beginPath(); ctx.moveTo(0, h / 2 + .5); ctx.lineTo(w, h / 2 + .5); ctx.moveTo(w / 2 + .5, 0); ctx.lineTo(w / 2 + .5, h); ctx.stroke();
     // centre-axis ticks
-    ctx.strokeStyle = 'rgba(95,211,141,.5)';
+    ctx.strokeStyle = 'rgb(95, 211, 141)';
     ctx.beginPath();
     for (var k = 0; k <= 50; k++) { var tx = w * k / 50, th = k % 5 === 0 ? 7 : 3; ctx.moveTo(tx, h / 2 - th); ctx.lineTo(tx, h / 2 + th); }
     ctx.stroke();
@@ -59,11 +59,11 @@ else {
       }
       ctx.stroke(); ctx.restore();
     }
-    trace('rgba(95,211,141,.9)', 2.4, 14, 0);
-    if (!opts.single) trace('rgba(255,176,46,.55)', 1.4, 8, 1.7);
+    trace('rgb(95, 211, 141)', 2.4, 14, 0);
+    if (!opts.single) trace('rgba(255, 175, 46, 0.77)', 1.4, 8, 1.7);
     // readouts
     ctx.font = '600 ' + Math.round(h * 0.052) + 'px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillStyle = 'rgba(95,211,141,.85)';
+    ctx.fillStyle = 'rgb(95, 211, 141)';
     ctx.textBaseline = 'top';
     ctx.fillText('CH1  2V/div', w * 0.04, h * 0.04);
     ctx.fillStyle = 'rgba(255,176,46,.85)';
@@ -121,13 +121,13 @@ else {
       [tr[0], tr[tr.length - 1]].forEach(function (p) { var q = P(p); x.fillStyle = '#e6c27a'; x.beginPath(); x.arc(q[0], q[1], lw * 1.5, 0, 7); x.fill(); x.fillStyle = '#0a2a22'; x.beginPath(); x.arc(q[0], q[1], lw * .55, 0, 7); x.fill(); });
     });
     // silkscreen
-    x.fillStyle = 'rgba(239,228,204,.72)';
+    x.fillStyle = 'rgb(239, 228, 204)';
     x.font = Math.round(W * 0.016) + 'px ui-monospace, Menlo, Consolas, monospace';
     x.fillText("SYGNELS-26  REV.A", W * 0.04, H * 0.93);
     x.fillText('IC1', P([0.5, 3.05])[0], P([0.5, 3.05])[1]);
     x.fillText('C1', P([-1.3, 2.95])[0], P([-1.3, 2.95])[1]);
     x.fillText('R1  R2', P([2.15, 3.0])[0], P([2.15, 3.0])[1]);
-    x.strokeStyle = 'rgba(239,228,204,.4)'; x.lineWidth = 2; x.strokeRect(W * .015, H * .02, W * .97, H * .96);
+    x.strokeStyle = 'rgb(239, 228, 204)'; x.lineWidth = 2; x.strokeRect(W * .015, H * .02, W * .97, H * .96);
     return canvasTex(c);
   }
 
@@ -149,7 +149,7 @@ else {
     [['CH1', 0.75, -0.7], ['CH2', 1.05, -0.7], ['EXT', 1.35, -0.7], ['IN 1', 0.85, -1.1], ['IN 2', 1.3, -1.1]].forEach(function (l) { x.fillText(l[0], px(l[1]), py(l[2] - 0.0)); });
     x.textAlign = 'left';
     x.fillText('POWER', px(-1.38), py(-1.12));
-    x.strokeStyle = 'rgba(42,47,51,.55)'; x.lineWidth = 2;
+    x.strokeStyle = 'rgb(42, 47, 51)'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(px(0.62), py(1.0)); x.lineTo(px(0.62), py(-1.22)); x.stroke();
     // amber accent stripe
     x.fillStyle = '#c98a1d'; x.fillRect(px(0.68), py(1.14), px(1.5) - px(0.68), 5);
